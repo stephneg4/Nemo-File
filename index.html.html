@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Reef Cover-Up: Who Really Destroyed the Eggs in Finding Nemo?</title>
+  <style>
+    :root {
+      --bg-deep: #030b14;
+      --bg-mid: #07192c;
+      --card-bg: rgba(9, 27, 46, 0.82);
+      --border: rgba(86, 204, 242, 0.22);
+      --cyan: #56ccf2;
+      --amber: #f2c94c;
+      --coral: #eb5757;
+      --text: #eaf4fc;
+      --muted: #9ab3c7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #0d2b45 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    /* Subtle animated ocean particles */
+    .bubbles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .bubble {
+      position: absolute;
+      bottom: -40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(86,204,242,0.28), rgba(86,204,242,0.03));
+      border: 1px solid rgba(86,204,242,0.18);
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      15% { opacity: 0.6; }
+      85% { opacity: 0.4; }
+      100% { transform: translateY(-110vh) translateX(25px); opacity: 0; }
+    }
+
+    /* Top bar */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 56px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+      background: linear-gradient(to bottom, rgba(3,11,20,0.9), transparent);
+    }
+    .brand {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .stamp {
+      border: 1px solid var(--coral);
+      color: var(--coral);
+      padding: 2px 7px;
+      font-size: 10px;
+      border-radius: 3px;
+      letter-spacing: 0.14em;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .audio-btn {
+      background: rgba(86, 204, 242, 0.14);
+      border: 1px solid rgba(86, 204, 242, 0.35);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .audio-btn:hover { background: rgba(86, 204, 242, 0.26); }
+    .audio-btn.active {
+      background: rgba(86, 204, 242, 0.25);
+      border-color: var(--cyan);
+      color: #fff;
+    }
+    .counter {
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Slide stage */
+    .stage {
+      position: relative;
+      z-index: 2;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 28px 84px;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 980px;
+      max-height: 100%;
+      overflow-y: auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 44px 48px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(12px);
+      animation: fadeIn 0.35s ease;
+    }
+    .slide.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.4vw, 3.3rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      color: #fff;
+    }
+
+    p.lead {
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 18px;
+    }
+
+    .box {
+      background: rgba(3, 14, 26, 0.65);
+      border: 1px solid rgba(86, 204, 242, 0.16);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .box h3 {
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+    .box.alert { border-color: rgba(235, 87, 87, 0.4); }
+    .box.alert h3 { color: var(--coral); }
+    .box.gold { border-color: rgba(242, 201, 76, 0.4); }
+    .box.gold h3 { color: var(--amber); }
+
+    ul.evidence {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    ul.evidence li {
+      position: relative;
+      padding-left: 22px;
+      line-height: 1.55;
+      color: #d6e7f5;
+      font-size: 15px;
+    }
+    ul.evidence li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .quote {
+      margin-top: 22px;
+      padding: 16px 20px;
+      border-left: 3px solid var(--cyan);
+      background: rgba(86, 204, 242, 0.07);
+      font-style: italic;
+      color: #d9f1fb;
+      border-radius: 0 8px 8px 0;
+      line-height: 1.5;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .tag {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(86, 204, 242, 0.12);
+      border: 1px solid rgba(86, 204, 242, 0.25);
+      color: var(--cyan);
+    }
+
+    /* Bottom navigation bar */
+    .navbar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+      background: linear-gradient(to top, rgba(3,11,20,0.95), transparent);
+    }
+    .nav-btn {
+      background: rgba(86, 204, 242, 0.14);
+      border: 1px solid rgba(86, 204, 242, 0.35);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+    .nav-btn:hover:not(:disabled) { background: rgba(86, 204, 242, 0.28); }
+    .nav-btn:active:not(:disabled) { transform: scale(0.97); }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.22);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .dot.active {
+      background: var(--cyan);
+      transform: scale(1.25);
+    }
+
+    @media (max-width: 640px) {
+      .slide { padding: 28px 22px; }
+      .nav-btn { padding: 8px 14px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bubbles" id="bubbles"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="stamp">Case File #042</span>
+      <span>The Reef Cover-Up</span>
+    </div>
+    <div class="topbar-right">
+      <button class="audio-btn" id="audioBtn" type="button" aria-pressed="false">🔇 Bubbles: Off</button>
+      <div class="counter" id="counter">Slide 1 / 8</div>
+    </div>
+  </header>
+
+  <main class="stage">
+
+    <!-- Slide 1 -->
+    <section class="slide active">
+      <div class="eyebrow">Classified Investigation · Great Barrier Reef</div>
+      <h1>THE REEF COVER-UP</h1>
+      <p class="lead">
+        We were all told a barracuda wiped out Coral and 399 eggs in a single ambush.
+        Look closer at the timeline, the biology, and the one witness left standing.
+        <strong>Who really destroyed the eggs in <em>Finding Nemo</em>?</strong>
+      </p>
+      <div class="tag-row">
+        <span class="tag">Exhibit A: The Sole Survivor</span>
+        <span class="tag">Exhibit B: The Drop-Off</span>
+        <span class="tag">Exhibit C: Zero Evidence</span>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <div class="eyebrow">Exhibit 01 · The Official Story</div>
+      <h2>What They Want You to Believe</h2>
+      <p class="lead">
+        In the opening scene, a lone barracuda allegedly attacks the anemone right at the edge of the drop-off—leaving Marlin knocked out, Coral gone, and exactly one cracked egg behind.
+      </p>
+      <div class="grid-2">
+        <div class="box alert">
+          <h3>The Official Narrative</h3>
+          <ul class="evidence">
+            <li>Barracuda shows up out of nowhere on moving day.</li>
+            <li>Knocks Marlin unconscious with a single tail swipe.</li>
+            <li>Eats Coral and 399 out of 400 eggs cleanly.</li>
+            <li>Somehow misses the one egg sitting right in front of it.</li>
+          </ul>
+        </div>
+        <div class="box gold">
+          <h3>The Unanswered Questions</h3>
+          <ul class="evidence">
+            <li>Why did the predator stop at 99.75% completion?</li>
+            <li>Why did Marlin wake up completely uninjured?</li>
+            <li>How does an ambush predator politely spare one witness?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <div class="eyebrow">Exhibit 02 · Motive & Means</div>
+      <h2>The Suspects on the Reef</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>1. The Barracuda (The Patsy)</h3>
+          <p style="line-height:1.6;color:#d6e7f5;font-size:15px;">
+            Conveniently scary, zero dialogue, disappears from the entire rest of the movie.
+            The classic scapegoat—takes the blame and never gets a chance to testify.
+          </p>
+        </div>
+        <div class="box gold">
+          <h3>2. The Real Estate Market</h3>
+          <p style="line-height:1.6;color:#d6e7f5;font-size:15px;">
+            A prime anemone right on the edge of the drop-off? With zero HOA fees?
+            Marlin wanted out of the crowded suburbs and got a brand-new starter home with panoramic ocean views.
+          </p>
+        </div>
+        <div class="box alert">
+          <h3>3. Marlin (The Unreliable Narrator)</h3>
+          <p style="line-height:1.6;color:#d6e7f5;font-size:15px;">
+            "I promised I'd never let anything happen to him." Every single detail of the opening attack comes from Marlin's own memory—after he was supposedly knocked out cold.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <div class="eyebrow">Exhibit 03 · Biology Check</div>
+      <h2>The Clownfish Problem</h2>
+      <p class="lead">
+        Ask any marine biologist what actually happens when a male clownfish loses his mate.
+        Disney conveniently left this part out of the screenplay.
+      </p>
+      <div class="box gold">
+        <h3>Fact Check: Sequential Hermaphroditism</h3>
+        <ul class="evidence">
+          <li>In real life, clownfish live in strict hierarchies with one dominant female.</li>
+          <li>When the female disappears, the largest male—<strong>Marlin</strong>—biologically transitions into the new female.</li>
+          <li>And the next-largest fish in the anemone? That would be <strong>Nemo</strong>.</li>
+        </ul>
+      </div>
+      <div class="quote">
+        "Maybe the movie wasn't about finding Nemo. Maybe it was about keeping Nemo in the story."
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <div class="eyebrow">Exhibit 04 · The Crime Scene</div>
+      <h2>Wait—Where Did the Eggs Go?</h2>
+      <p class="lead">
+        Think about the physics of a barracuda eating 399 tiny clownfish eggs from inside a stinging sea anemone.
+      </p>
+      <div class="grid-2">
+        <div class="box">
+          <h3>No Debris. No Witnesses.</h3>
+          <ul class="evidence">
+            <li>No other fish on the entire reef heard a single splash or scream.</li>
+            <li>Coral's body? Never shown.</li>
+            <li>Eggshells? Completely vanished—except one neat little crack on Nemo.</li>
+          </ul>
+        </div>
+        <div class="box alert">
+          <h3>The Convenient Injury</h3>
+          <ul class="evidence">
+            <li>One egg survives with a hairline crack.</li>
+            <li>Marlin immediately names him <em>Nemo</em>—which literally means <strong>"no one"</strong> in Latin.</li>
+            <li>No one was left to contradict the story.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide">
+      <div class="eyebrow">Exhibit 05 · The Cover-Up</div>
+      <h2>How Marlin Controlled the Narrative</h2>
+      <ul class="evidence">
+        <li><strong>Overprotective Lockdown:</strong> Kept Nemo isolated from the rest of the reef so he wouldn't ask too many questions about "moving day."</li>
+        <li><strong>No School Until Last Minute:</strong> Waited until the last possible day to enroll Nemo—and panicked the second he swam toward the drop-off.</li>
+        <li><strong>The Dory Factor:</strong> Teamed up with the <em>one</em> fish in the entire ocean who physically cannot remember what he just said five seconds ago.</li>
+      </ul>
+      <div class="quote">
+        Think about it: If you needed an alibi across the entire East Australian Current, wouldn't you pick a partner with short-term memory loss?
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide">
+      <div class="eyebrow">Exhibit 06 · The Tank Gang Connection</div>
+      <h2>Even the Rescue Was Suspicious</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Why Sydney, 42 Wallaby Way?</h3>
+          <ul class="evidence">
+            <li>The only fish who knows the exact address happens to be right there when Marlin needs a lead.</li>
+            <li>Nigel the pelican just happens to know both Marlin and the Tank Gang personally.</li>
+          </ul>
+        </div>
+        <div class="box gold">
+          <h3>Notice Who Never Came Up</h3>
+          <ul class="evidence">
+            <li>In two entire movies, <em>Finding Nemo</em> and <em>Finding Dory</em>, nobody ever investigates the barracuda again.</li>
+            <li>The case was quietly closed—permanently.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide">
+      <div class="eyebrow">Final Verdict · Case Still Open</div>
+      <h2>Just Keep Swimming... Away from the Truth</h2>
+      <p class="lead">
+        Whether it was a tragic reef ambush, a shady real-estate move, or the greatest cover-up in Pixar history—one thing is clear: we never got the barracuda's side of the story.
+      </p>
+      <div class="box alert">
+        <h3>Key Takeaways</h3>
+        <ul class="evidence">
+          <li>Question every narrator who gets knocked out conveniently before the twist.</li>
+          <li>Never trust a Latin name that translates to "nobody."</li>
+          <li>And always remember: fish are friends... <strong>until they testify.</strong></li>
+        </ul>
+      </div>
+      <div class="tag-row">
+        <span class="tag">Thank you for attending my Reef Talk</span>
+        <span class="tag">Questions?</span>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="navbar">
+    <button class="nav-btn" id="prevBtn">← Prev</button>
+    <div class="dots" id="dots"></div>
+    <button class="nav-btn" id="nextBtn">Next →</button>
+  </nav>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('counter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dotsContainer = document.getElementById('dots');
+    const audioBtn = document.getElementById('audioBtn');
+    let current = 0;
+
+    // Synthesized underwater ocean current + rising bubble ambience
+    let audioCtx = null;
+    let masterGain = null;
+    let bubbleTimer = null;
+    let bubblesEnabled = false;
+
+    function createOceanBed(ctx, destination) {
+      const bufferSize = ctx.sampleRate * 4;
+      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = noiseBuffer.getChannelData(0);
+      let lastOut = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        // Soft brownian-like underwater rumble
+        data[i] = (lastOut + 0.02 * white) / 1.02;
+        lastOut = data[i];
+        data[i] *= 2.4;
+      }
+
+      const source = ctx.createBufferSource();
+      source.buffer = noiseBuffer;
+      source.loop = true;
+
+      const lowpass = ctx.createBiquadFilter();
+      lowpass.type = 'lowpass';
+      lowpass.frequency.value = 260;
+
+      const bedGain = ctx.createGain();
+      bedGain.gain.value = 0.22;
+
+      source.connect(lowpass);
+      lowpass.connect(bedGain);
+      bedGain.connect(destination);
+      source.start();
+    }
+
+    function triggerBubble() {
+      if (!bubblesEnabled || !audioCtx || !masterGain) return;
+      const now = audioCtx.currentTime;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+
+      const startFreq = 260 + Math.random() * 520;
+      const endFreq = startFreq * (1.55 + Math.random() * 0.65);
+      const duration = 0.09 + Math.random() * 0.16;
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(startFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(endFreq, now);
+      filter.Q.value = 5;
+
+      const peak = 0.03 + Math.random() * 0.06;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(peak, now + duration * 0.25);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+
+      // Schedule next bubble with organic spacing
+      const nextDelay = 160 + Math.random() * 680;
+      bubbleTimer = setTimeout(triggerBubble, nextDelay);
+    }
+
+    function toggleBubbles() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      if (!bubblesEnabled) {
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.001;
+          masterGain.connect(audioCtx.destination);
+          createOceanBed(audioCtx, masterGain);
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        bubblesEnabled = true;
+        masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+        masterGain.gain.setTargetAtTime(0.85, audioCtx.currentTime, 0.25);
+        audioBtn.textContent = '🔊 Bubbles: On';
+        audioBtn.classList.add('active');
+        audioBtn.setAttribute('aria-pressed', 'true');
+        clearTimeout(bubbleTimer);
+        triggerBubble();
+      } else {
+        bubblesEnabled = false;
+        clearTimeout(bubbleTimer);
+        if (masterGain && audioCtx) {
+          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.15);
+        }
+        audioBtn.textContent = '🔇 Bubbles: Off';
+        audioBtn.classList.remove('active');
+        audioBtn.setAttribute('aria-pressed', 'false');
+      }
+    }
+
+    audioBtn.addEventListener('click', toggleBubbles);
+
+    // Build dot navigation
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+      dot.addEventListener('click', () => goTo(i));
+      dotsContainer.appendChild(dot);
+    });
+    const dots = Array.from(dotsContainer.children);
+
+    function goTo(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = index;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+      counter.textContent = `Slide ${current + 1} / ${slides.length}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      slides[current].scrollTop = 0;
+    }
+
+    prevBtn.addEventListener('click', () => goTo(current - 1));
+    nextBtn.addEventListener('click', () => goTo(current + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        goTo(current + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goTo(current - 1);
+      } else if (e.key.toLowerCase() === 'm') {
+        toggleBubbles();
+      }
+    });
+
+    // Generate subtle rising bubbles
+    const bubbleLayer = document.getElementById('bubbles');
+    for (let i = 0; i < 18; i++) {
+      const b = document.createElement('div');
+      b.className = 'bubble';
+      const size = 8 + Math.random() * 26;
+      b.style.width = `${size}px`;
+      b.style.height = `${size}px`;
+      b.style.left = `${Math.random() * 100}%`;
+      b.style.animationDuration = `${10 + Math.random() * 14}s`;
+      b.style.animationDelay = `${Math.random() * 12}s`;
+      bubbleLayer.appendChild(b);
+    }
+
+    goTo(0);
+  </script>
+</body>
+</html>
